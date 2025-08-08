@@ -8,12 +8,29 @@
     <OutputType>WinExe</OutputType>
     <RootNamespace>storeX</RootNamespace>
     <AssemblyName>storeX</AssemblyName>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <TargetFrameworkProfile />
+    <PublishUrl>C:\Users\ADMIN\Downloads\Programs\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>7</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -33,6 +50,25 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup />
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>A08F714D78507CFF9C442EB9053692BFE3683AC7</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>storeX_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>true</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>png-clipart-amuro-ray-gundam-graphics-cards-video-adapters-emblem-decal-miscellaneous-angle-thumbnail-removebg-preview.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>storeX.Program</StartupObject>
   </PropertyGroup>
   <PropertyGroup>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -156,53 +192,54 @@
     <Reference Include="WindowsFormsIntegration" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="adminForm.cs">
+    <Compile Include="WF_Admin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="adminForm.Designer.cs">
-      <DependentUpon>adminForm.cs</DependentUpon>
+    <Compile Include="WF_Admin.Designer.cs">
+      <DependentUpon>WF_Admin.cs</DependentUpon>
     </Compile>
-    <Compile Include="fgpassForm.cs">
+    <Compile Include="WF_ResetPass.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="fgpassForm.Designer.cs">
-      <DependentUpon>fgpassForm.cs</DependentUpon>
+    <Compile Include="WF_ResetPass.Designer.cs">
+      <DependentUpon>WF_ResetPass.cs</DependentUpon>
     </Compile>
-    <Compile Include="filter_function.cs" />
-    <Compile Include="FontResolver.cs" />
-    <Compile Include="loginForm.cs">
+    <Compile Include="CL_Filter.cs" />
+    <Compile Include="CL_FontResolver.cs" />
+    <Compile Include="WF_Login.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="loginForm.Designer.cs">
-      <DependentUpon>loginForm.cs</DependentUpon>
+    <Compile Include="WF_Login.Designer.cs">
+      <DependentUpon>WF_Login.cs</DependentUpon>
     </Compile>
-    <Compile Include="newEmployee.cs">
+    <Compile Include="WF_NewEmployee.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="newEmployee.Designer.cs">
-      <DependentUpon>newEmployee.cs</DependentUpon>
+    <Compile Include="WF_NewEmployee.Designer.cs">
+      <DependentUpon>WF_NewEmployee.cs</DependentUpon>
     </Compile>
-    <Compile Include="newOrder.cs">
+    <Compile Include="WF_NewOrder.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="newOrder.Designer.cs">
-      <DependentUpon>newOrder.cs</DependentUpon>
+    <Compile Include="WF_NewOrder.Designer.cs">
+      <DependentUpon>WF_NewOrder.cs</DependentUpon>
     </Compile>
-    <Compile Include="newProduct.cs">
+    <Compile Include="WF_NewProduct.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="newProduct.Designer.cs">
-      <DependentUpon>newProduct.cs</DependentUpon>
+    <Compile Include="WF_NewProduct.Designer.cs">
+      <DependentUpon>WF_NewProduct.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="saleForm.cs">
+    <Compile Include="WF_Sales.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="saleForm.Designer.cs">
-      <DependentUpon>saleForm.cs</DependentUpon>
+    <Compile Include=".Designer.cs">
+      <DependentUpon>WF_Sales.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
-    <Compile Include="search_function.cs" />
+    <Compile Include="CL_Search.cs" />
     <Compile Include="storeXDataSet.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -213,59 +250,59 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>storeXDataView.xsd</DependentUpon>
     </Compile>
-    <Compile Include="UC_customer_management.cs">
+    <Compile Include="UC_CustomerManagement.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="UC_customer_management.Designer.cs">
-      <DependentUpon>UC_customer_management.cs</DependentUpon>
+    <Compile Include="UC_CustomerManagement.Designer.cs">
+      <DependentUpon>UC_CustomerManagement.cs</DependentUpon>
     </Compile>
-    <Compile Include="UC_employee_management.cs">
+    <Compile Include="UC_EmployeeManagement.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="UC_employee_management.Designer.cs">
-      <DependentUpon>UC_employee_management.cs</DependentUpon>
+    <Compile Include="UC_EmployeeManagement.Designer.cs">
+      <DependentUpon>UC_EmployeeManagement.cs</DependentUpon>
     </Compile>
-    <Compile Include="UC_home.cs">
+    <Compile Include="UC_Home.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="UC_home.Designer.cs">
-      <DependentUpon>UC_home.cs</DependentUpon>
+    <Compile Include="UC_Home.Designer.cs">
+      <DependentUpon>UC_Home.cs</DependentUpon>
     </Compile>
-    <Compile Include="UC_product_management.cs">
+    <Compile Include="UC_ProductManagement.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="UC_product_management.Designer.cs">
-      <DependentUpon>UC_product_management.cs</DependentUpon>
+    <Compile Include="UC_ProductManagement.Designer.cs">
+      <DependentUpon>UC_ProductManagement.cs</DependentUpon>
     </Compile>
-    <Compile Include="UC_statistics.cs">
+    <Compile Include="UC_Statistic.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="UC_statistics.Designer.cs">
-      <DependentUpon>UC_statistics.cs</DependentUpon>
+    <Compile Include="UC_Statistic.Designer.cs">
+      <DependentUpon>UC_Statistic.cs</DependentUpon>
     </Compile>
-    <Compile Include="warehouseForm.cs">
+    <Compile Include="WF_Warehouse.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="warehouseForm.Designer.cs">
-      <DependentUpon>warehouseForm.cs</DependentUpon>
+    <Compile Include="WF_Warehouse.Designer.cs">
+      <DependentUpon>WF_Warehouse.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="adminForm.resx">
-      <DependentUpon>adminForm.cs</DependentUpon>
+    <EmbeddedResource Include="WF_Admin.resx">
+      <DependentUpon>WF_Admin.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="fgpassForm.resx">
-      <DependentUpon>fgpassForm.cs</DependentUpon>
+    <EmbeddedResource Include="WF_ResetPass.resx">
+      <DependentUpon>WF_ResetPass.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="loginForm.resx">
-      <DependentUpon>loginForm.cs</DependentUpon>
+    <EmbeddedResource Include="WF_Login.resx">
+      <DependentUpon>WF_Login.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="newEmployee.resx">
-      <DependentUpon>newEmployee.cs</DependentUpon>
+    <EmbeddedResource Include="WF_NewEmployee.resx">
+      <DependentUpon>WF_NewEmployee.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="newOrder.resx">
-      <DependentUpon>newOrder.cs</DependentUpon>
+    <EmbeddedResource Include="WF_NewOrder.resx">
+      <DependentUpon>WF_NewOrder.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="newProduct.resx">
-      <DependentUpon>newProduct.cs</DependentUpon>
+    <EmbeddedResource Include="WF_NewProduct.resx">
+      <DependentUpon>WF_NewProduct.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -277,26 +314,26 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="saleForm.resx">
-      <DependentUpon>saleForm.cs</DependentUpon>
+    <EmbeddedResource Include="WF_Sales.resx">
+      <DependentUpon>WF_Sales.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UC_customer_management.resx">
-      <DependentUpon>UC_customer_management.cs</DependentUpon>
+    <EmbeddedResource Include="UC_CustomerManagement.resx">
+      <DependentUpon>UC_CustomerManagement.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UC_employee_management.resx">
-      <DependentUpon>UC_employee_management.cs</DependentUpon>
+    <EmbeddedResource Include="UC_EmployeeManagement.resx">
+      <DependentUpon>UC_EmployeeManagement.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UC_home.resx">
-      <DependentUpon>UC_home.cs</DependentUpon>
+    <EmbeddedResource Include="UC_Home.resx">
+      <DependentUpon>UC_Home.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UC_product_management.resx">
-      <DependentUpon>UC_product_management.cs</DependentUpon>
+    <EmbeddedResource Include="UC_ProductManagement.resx">
+      <DependentUpon>UC_ProductManagement.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UC_statistics.resx">
-      <DependentUpon>UC_statistics.cs</DependentUpon>
+    <EmbeddedResource Include="UC_Statistic.resx">
+      <DependentUpon>UC_Statistic.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="warehouseForm.resx">
-      <DependentUpon>warehouseForm.cs</DependentUpon>
+    <EmbeddedResource Include="WF_Warehouse.resx">
+      <DependentUpon>WF_Warehouse.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="app.manifest" />
     <None Include="packages.config" />
@@ -331,12 +368,28 @@
     <None Include="storeXDataView.xss">
       <DependentUpon>storeXDataView.xsd</DependentUpon>
     </None>
+    <None Include="storeX_TemporaryKey.pfx" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\NoImage.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.7.2 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="png-clipart-amuro-ray-gundam-graphics-cards-video-adapters-emblem-decal-miscellaneous-angle-thumbnail-removebg-preview.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="packages\Microsoft.Web.WebView2.1.0.3296.44\build\Microsoft.Web.WebView2.targets" Condition="Exists('packages\Microsoft.Web.WebView2.1.0.3296.44\build\Microsoft.Web.WebView2.targets')" />
