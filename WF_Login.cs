@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Data;
 using System.Data.SqlClient;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -24,6 +25,8 @@ namespace storeX
         }
 
         string connectionString = "Data Source=LAPTOP-64M2LNRH;Initial Catalog=storeX;Integrated Security=True";
+
+        public bool FirstLogin { get; private set; }
 
         private void loginForm_Load(object sender, EventArgs e)
         {
@@ -131,65 +134,43 @@ namespace storeX
             WF_ResetPass fgpassForm = new WF_ResetPass();
             fgpassForm.Show();
         }
-
         private void check_if_first_login(string currentUsername) // Method to check if the user is logging in for the first time
         {
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            while (true)
             {
-                try
+                using (SqlConnection conn = new SqlConnection(connectionString))
                 {
-                    conn.Open();
-                    string query = "SELECT IsFirstLogin FROM UserAccounts WHERE Username = @username";
-                    using (SqlCommand cmd = new SqlCommand(query, conn))
+                    try
                     {
-                        cmd.Parameters.AddWithValue("@username", currentUsername);
-                        object isFirstLoginObj = cmd.ExecuteScalar();
-                        if (isFirstLoginObj != null && Convert.ToBoolean(isFirstLoginObj))
+                        conn.Open();
+                        string query = "SELECT IsFirstLogin FROM UserAccounts WHERE Username = @username";
+                        using (SqlCommand cmd = new SqlCommand(query, conn))
                         {
-                            MessageBox.Show($"Account '{currentUsername}' need to reset password at first login!", "Reset Password", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            WF_ResetPass fgForm = new WF_ResetPass();
-
-                            // Replace the selected code in check_if_first_login with the following:
-                            fgForm.ShowDialog();
-                            bool passwordChanged = false;
-
-                  
-                            fgForm.PasswordChangedSuccessfully += (s, args) =>
+                            cmd.Parameters.AddWithValue("@username", currentUsername);
+                            object isFirstLoginObj = cmd.ExecuteScalar();
+                            if (isFirstLoginObj != null && Convert.ToBoolean(isFirstLoginObj))
                             {
-                                passwordChanged = true;
-                                MessageBox.Show("Password reset successful!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                                fgForm.Close();
-                            };
-
-                            fgForm.FormClosed += (s, args) =>
-                            {
-                        
-                                if (!passwordChanged)
-                                {
-                                    MessageBox.Show("You must reset your password to continue.", "Reset Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                                }
+                                MessageBox.Show($"Account '{currentUsername}' need to reset password at first login!", "Reset Password", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                WF_ResetPass fgForm = new WF_ResetPass();
                                 fgForm.ShowDialog();
-                            };
-
-
-                            if (passwordChanged)
+                                // After closing the reset form, re-check IsFirstLogin
+                                continue;
+                            }
+                            else
                             {
-                                string updateQuery = "UPDATE UserAccounts SET IsFirstLogin = 0 WHERE Username = @username";
-                                using (SqlCommand updateCmd = new SqlCommand(updateQuery, conn))
-                                {
-                                    updateCmd.Parameters.AddWithValue("@username", currentUsername);
-                                    updateCmd.ExecuteNonQuery();
-                                }
+                                break;
                             }
                         }
                     }
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        break;
+                    }
                 }
             }
         }
+
 
         private void btn_exit_Click(object sender, EventArgs e) // Event handler for the exit button
         {

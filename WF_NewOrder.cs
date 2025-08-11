@@ -92,13 +92,17 @@ namespace storeX
                 MessageBox.Show("Please select a product.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-
             int inventoryQty = 0;
             int.TryParse(txt_inven_sq.Text, out inventoryQty);
             if (inventoryQty == 0)
             {
                 MessageBox.Show("Selected product is out of stock.", "Inventory Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
+            }
+            if (inventoryQty == 1)
+            {
+                string itemName = cmb_products.Text;
+                MessageBox.Show($"Inventory Alert: {itemName} is running low. Please reorder soon.");
             }
 
             int quantitySold;

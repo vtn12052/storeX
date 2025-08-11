@@ -4,19 +4,13 @@ using System.Windows.Forms;
 
 namespace storeX
 {
-    // This form is used to change the password for an employee
-    //empName = Employee Name
-    //empID = Employee ID
-    //empPosition = Employee Position
-    //username = Username
-    //newPassword = New Password
-    //confirmPassword = Confirm Password
 
     public partial class WF_ResetPass : Form
     {
         public string connectionString = "Data Source=LAPTOP-64M2LNRH;Initial Catalog=storeX;Integrated Security=True"; //SQL Server connection string
 
-        public Action<object, object> PasswordChangedSuccessfully { get; internal set; }
+
+        public bool FirstLogin { get; private set; }
 
         public WF_ResetPass()
         {
@@ -27,34 +21,6 @@ namespace storeX
         {
             txt_em_name.Focus();
             this.AcceptButton = btn_changepass;
-        }
-
-        private void btn_changepass_Click(object sender, EventArgs e) // Event handler for the Change Password button
-        {
-            string empName = txt_em_name.Text.Trim();
-            string empID = txt_em_id.Text.Trim();
-            string empPosition = txt_em_position.Text.Trim();
-            string username = txt_username.Text.Trim();
-            string newPassword = txt_password.Text;
-            string confirmPassword = txt_confirm_pass.Text;
-
-            if (!validate_inputs(empName, empID, empPosition, username, newPassword, confirmPassword))
-                return;
-            if (!employee_authenticate(empName, empID, empPosition, username))
-            {
-                MessageBox.Show("Employee information does not match our records.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-            string hashedPassword = BCrypt.Net.BCrypt.HashPassword(newPassword);
-            if (update_password(username, hashedPassword))
-            {
-                MessageBox.Show("Password changed successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                this.Close();
-            }
-            else
-            {
-                MessageBox.Show("Failed to update password.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
         }
 
         private bool validate_inputs(string empName, string empID, string empPosition, string username, string newPassword, string confirmPassword) // Method to validate the input fields
@@ -142,6 +108,44 @@ namespace storeX
                     return true;
             }
             return hasUpper && hasLower && hasDigit && hasSpecial;
+        }
+
+        private void btn_changepass_Click(object sender, EventArgs e)
+        {
+            string empName = txt_em_name.Text.Trim();
+            string empID = txt_em_id.Text.Trim();
+            string empPosition = txt_em_position.Text.Trim();
+            string username = txt_username.Text.Trim();
+            string newPassword = txt_password.Text;
+            string confirmPassword = txt_confirm_pass.Text;
+
+            if (!validate_inputs(empName, empID, empPosition, username, newPassword, confirmPassword))
+                return;
+            if (!employee_authenticate(empName, empID, empPosition, username))
+            {
+                MessageBox.Show("Employee information does not match our records.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            string hashedPassword = BCrypt.Net.BCrypt.HashPassword(newPassword);
+            if (update_password(username, hashedPassword))
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
+                    string Query = "UPDATE UserAccounts SET IsFirstLogin = 0 WHERE Username = @username";
+                    using (SqlCommand cmd = new SqlCommand(Query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@username", username);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+                MessageBox.Show("Password changed successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.Close();
+            }
+            else
+            {
+                MessageBox.Show("Failed to update password.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }
