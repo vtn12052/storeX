@@ -1,6 +1,6 @@
 ﻿namespace storeX
 {
-    partial class UC_home
+    partial class UC_Home
     {
         /// <summary> 
         /// Required designer variable.
@@ -28,43 +28,125 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.salesOrderDetailsBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.storeXDataSet = new storeX.storeXDataSet();
-            this.salesOrderDetailsTableAdapter = new storeX.storeXDataSetTableAdapters.SalesOrderDetailsTableAdapter();
-            ((System.ComponentModel.ISupportInitialize)(this.salesOrderDetailsBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.storeXDataSet)).BeginInit();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UC_Home));
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.label4 = new System.Windows.Forms.Label();
+            this.panel3 = new System.Windows.Forms.Panel();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
-            // salesOrderDetailsBindingSource
+            // pictureBox1
             // 
-            this.salesOrderDetailsBindingSource.DataMember = "SalesOrderDetails";
-            this.salesOrderDetailsBindingSource.DataSource = this.storeXDataSet;
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Location = new System.Drawing.Point(91, 158);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(754, 346);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 0;
+            this.pictureBox1.TabStop = false;
             // 
-            // storeXDataSet
+            // label1
             // 
-            this.storeXDataSet.DataSetName = "storeXDataSet";
-            this.storeXDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("ROG Fonts", 36F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.Color.Crimson;
+            this.label1.Location = new System.Drawing.Point(473, 94);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(346, 72);
+            this.label1.TabIndex = 1;
+            this.label1.Text = "GUNDAM";
             // 
-            // salesOrderDetailsTableAdapter
+            // label2
             // 
-            this.salesOrderDetailsTableAdapter.ClearBeforeFill = true;
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("ROG Fonts", 36F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ForeColor = System.Drawing.Color.Crimson;
+            this.label2.Location = new System.Drawing.Point(473, 158);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(227, 72);
+            this.label2.TabIndex = 2;
+            this.label2.Text = "DUEL";
             // 
-            // UC_home
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("ROG Fonts", 36F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.ForeColor = System.Drawing.Color.Crimson;
+            this.label3.Location = new System.Drawing.Point(473, 220);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(459, 72);
+            this.label3.TabIndex = 3;
+            this.label3.Text = "EVOLUTION";
+            // 
+            // panel1
+            // 
+            this.panel1.BackColor = System.Drawing.Color.Crimson;
+            this.panel1.Location = new System.Drawing.Point(1047, 29);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(107, 153);
+            this.panel1.TabIndex = 4;
+            // 
+            // panel2
+            // 
+            this.panel2.BackColor = System.Drawing.Color.Crimson;
+            this.panel2.Location = new System.Drawing.Point(-3, 655);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(219, 35);
+            this.panel2.TabIndex = 5;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Malgun Gothic", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.ForeColor = System.Drawing.Color.Black;
+            this.label4.Location = new System.Drawing.Point(297, 521);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(449, 41);
+            this.label4.TabIndex = 6;
+            this.label4.Text = "GDE Gundam Model Kit Store";
+            // 
+            // panel3
+            // 
+            this.panel3.BackColor = System.Drawing.Color.Black;
+            this.panel3.Location = new System.Drawing.Point(239, 521);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(41, 41);
+            this.panel3.TabIndex = 5;
+            // 
+            // UC_Home
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Name = "UC_home";
+            this.Controls.Add(this.panel3);
+            this.Controls.Add(this.label4);
+            this.Controls.Add(this.panel2);
+            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.label3);
+            this.Controls.Add(this.label2);
+            this.Controls.Add(this.label1);
+            this.Controls.Add(this.pictureBox1);
+            this.Name = "UC_Home";
             this.Size = new System.Drawing.Size(1077, 710);
-            ((System.ComponentModel.ISupportInitialize)(this.salesOrderDetailsBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.storeXDataSet)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
         #endregion
-        private System.Windows.Forms.BindingSource salesOrderDetailsBindingSource;
-        private storeXDataSet storeXDataSet;
-        private storeXDataSetTableAdapters.SalesOrderDetailsTableAdapter salesOrderDetailsTableAdapter;
+
+        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Panel panel3;
     }
 }
